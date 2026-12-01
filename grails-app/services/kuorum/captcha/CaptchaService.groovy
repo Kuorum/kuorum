@@ -1,7 +1,7 @@
 package kuorum.captcha
 
 import grails.transaction.Transactional
-import grails.util.Environment
+import org.codehaus.groovy.grails.commons.GrailsApplication
 import groovyx.net.http.RESTClient
 import kuorum.core.customDomain.CustomDomainResolver
 import org.springframework.beans.factory.annotation.Value
@@ -9,13 +9,16 @@ import org.springframework.beans.factory.annotation.Value
 
 class CaptchaService {
 
+    GrailsApplication grailsApplication
+
     @Value('${recaptcha.providers.google.secretKey}')
     String RECAPTCHA_SECRET
 
     def verifyCaptcha(String responseCaptcha) {
         def isCaptchaVerified = false
-        if (Environment.current == Environment.DEVELOPMENT) {
-            log.info("Skipping CAPTCHA verification :: DEVELOPMENT environment")
+        // Explicit comparison with true: if the config key is missing, the captcha is still verified (fail-safe for PRO)
+        if (grailsApplication.config.kuorum.captcha.bypassVerification == true) {
+            log.warn("Skipping CAPTCHA verification :: kuorum.captcha.bypassVerification=true")
             return true
         }
         if (!responseCaptcha) {
