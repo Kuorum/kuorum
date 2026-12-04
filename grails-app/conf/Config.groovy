@@ -21,6 +21,10 @@ grails.config.locations = [
 //        "classpath:development_config.properties"
 ]
 
+// CAPTCHA: when true, CaptchaService.verifyCaptcha always returns true (Google is not asked/checked).
+// Only local development bypasses it by default. Overridden in Config_<env>.groovy (aws: CAPTCHA_BYPASS=true env var, only DEV)
+kuorum.captcha.bypassVerification = (grails.util.Environment.current == grails.util.Environment.DEVELOPMENT)
+
 // log4j configuration
 
 grails.logging.jul.usebridge = false
