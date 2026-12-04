@@ -5,6 +5,8 @@ mail.mandrillapp.key=System.getenv("MANDRILLAPP_KEY")
 
 recaptcha.providers.google.siteKey=System.getenv("GOOGLE_RECAPTCHA_SITE_KEY")
 recaptcha.providers.google.secretKey=System.getenv("GOOGLE_RECAPTCHA_SECRET_KEY")
+// Only for non real envs (DEV) with Google test keys. Absent/anything else => captcha verified against Google
+kuorum.captcha.bypassVerification = (System.getenv("CAPTCHA_BYPASS") == "true")
 
 kuorum.keys.google.api.js=System.getenv("GOOGLE_API_JS")
 

@@ -12,10 +12,19 @@ import spock.lang.Unroll
  */
 class CodecSpec extends Specification {
 
+    private Locale originalLocale
+
     def setup(){
+        // ReducedPriceCodec uses String.format with the JVM default locale: pin it so the spec doesn't depend on the machine (2,5M vs 2.5M)
+        originalLocale = Locale.getDefault()
+        Locale.setDefault(new Locale("es", "ES"))
         String.metaClass.encodeAsHTML={->
             new HTMLEncoder().encode(delegate)
         }
+    }
+
+    def cleanup(){
+        Locale.setDefault(originalLocale)
     }
 
     @Unroll
